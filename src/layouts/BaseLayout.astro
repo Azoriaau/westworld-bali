@@ -18,7 +18,9 @@ interface Props {
 }
 
 const { title, description, image, imageAlt, noindex } = Astro.props;
-const enableAdsTag = import.meta.env.PROD && import.meta.env.PUBLIC_ENABLE_GOOGLE_ADS === 'true';
+const adsOverride = import.meta.env.PUBLIC_ENABLE_GOOGLE_ADS;
+const isCloudflareProductionBuild = process.env.WORKERS_CI === '1' && process.env.WORKERS_CI_BRANCH === 'main';
+const enableAdsTag = import.meta.env.PROD && (adsOverride === undefined ? isCloudflareProductionBuild : adsOverride === 'true');
 ---
 
 <!doctype html>

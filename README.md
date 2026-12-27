@@ -70,9 +70,9 @@ and logs the data to the browser console; real submissions only work on Netlify.
 
 ### Google Ads enquiry tracking
 
-Set `PUBLIC_ENABLE_GOOGLE_ADS=true` in the **production** build environment only after confirming
-the deployed form records enquiries and the site's privacy/consent setup permits the Google Ads tag.
-Leave it unset for local builds and previews. The existing Silana Villas Google Ads conversion fires
+The Google Ads tag is enabled by default for Cloudflare Workers Builds from `main`. Set
+`PUBLIC_ENABLE_GOOGLE_ADS=false` at build time to turn it off, or set it to `true` to opt in on
+another production host. Leave it unset for local builds and previews. The existing Silana Villas Google Ads conversion fires
 after Netlify accepts the JavaScript form submission, not on a button click or a visit to `/thank-you/`.
 The no-JavaScript form fallback does not send an Ads event. No enquiry fields are passed to the tag.
 
