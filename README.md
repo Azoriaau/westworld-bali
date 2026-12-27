@@ -68,6 +68,19 @@ Forms submit to **Netlify Forms** and appear under *Site → Forms* in the Netli
 Turn on email notifications there (*Forms → Form notifications*). Locally, `npm run dev` only simulates sending
 and logs the data to the browser console; real submissions only work on Netlify.
 
+### Google Ads enquiry tracking
+
+Set `PUBLIC_ENABLE_GOOGLE_ADS=true` in the **production** build environment only after confirming
+the deployed form records enquiries and the site's privacy/consent setup permits the Google Ads tag.
+Leave it unset for local builds and previews. The existing Silana Villas Google Ads conversion fires
+after Netlify accepts the JavaScript form submission, not on a button click or a visit to `/thank-you/`.
+The no-JavaScript form fallback does not send an Ads event. No enquiry fields are passed to the tag.
+
+Before launching ads, use Google Tag Assistant and send a clearly marked test enquiry. Check for exactly
+one Ads conversion event and verify the lead appears in Netlify Forms and reaches the intended inbox.
+Opening `/thank-you/` directly must not fire a conversion. Run the local regression tests with
+`node --test tests/enquiry-tracking.test.mjs`.
+
 ## Deploy
 
 - **Netlify (recommended, required for the forms):** connect the repo. `netlify.toml` already sets `npm run build` → `dist`.

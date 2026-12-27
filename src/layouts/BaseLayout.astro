@@ -18,12 +18,24 @@ interface Props {
 }
 
 const { title, description, image, imageAlt, noindex } = Astro.props;
+const enableAdsTag = import.meta.env.PROD && import.meta.env.PUBLIC_ENABLE_GOOGLE_ADS === 'true';
 ---
 
 <!doctype html>
 <html lang="en" transition:animation={softFade}>
   <head>
     <meta charset="utf-8" />
+    {enableAdsTag && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18659114469"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'AW-18659114469', { allow_ad_personalization_signals: false });
+        </script>
+      </>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF7F2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
