@@ -1,5 +1,4 @@
-// Enquiry forms (Netlify Forms). Submits in the background, then moves to /thank-you/
-// with a smooth page transition. Without JavaScript the form posts normally.
+// Submit to Panel Leads; the thank-you page and Google Ads event require a stored lead ID.
 import { navigate } from 'astro:transitions/client';
 
 const initializedForms = new WeakSet<HTMLFormElement>();
@@ -35,6 +34,10 @@ function initForms() {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (button.disabled || !form.reportValidity()) return;
+      const endpoint = form.getAttribute('action') ?? '';
+      if (!/^https:\/\/leads\.azoria\.com\.au\/api\/leads\/[\w-]+$/.test(endpoint)) return;
+      const fields = new FormData(form);
+      if (fields.get('_gotcha')) return;
 
       button.disabled = true;
       button.dataset.label ??= button.textContent ?? '';
@@ -42,27 +45,31 @@ function initForms() {
       status.textContent = '';
 
       try {
-        const fields = new FormData(form);
-        const body = new URLSearchParams(fields as unknown as Record<string, string>).toString();
-        if (import.meta.env.DEV) {
-          // Netlify only processes forms once deployed — simulate success locally.
-          console.info('[enquiry] dev mode, not sent:', Object.fromEntries(new URLSearchParams(body)));
-        } else {
-          const res = await fetch('/', {
+        if (!import.meta.env.DEV) {
+          const body = new URLSearchParams(fields as unknown as Record<string, string>);
+          body.set('page', location.pathname);
+          const res = await fetch(endpoint, {
             method: 'POST',
+            credentials: 'omit',
+            redirect: 'error',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body,
+            body: body.toString(),
           });
           if (!res.ok) throw new Error(String(res.status));
-          if (!fields.get('bot-field')) trackEnquiry();
+          const result = await res.json();
+          if (result?.ok !== true || typeof result.id !== 'string' || !result.id.trim()) {
+            throw new Error('Panel did not return a stored lead ID');
+          }
+          trackEnquiry();
         }
-        await navigate(form.getAttribute('action') || '/thank-you/');
       } catch {
         status.textContent =
           'Sorry, your enquiry could not be sent. Please try again, or contact us by email or WhatsApp.';
         button.disabled = false;
         button.textContent = button.dataset.label;
+        return;
       }
+      await navigate('/thank-you/');
     });
   });
 }
