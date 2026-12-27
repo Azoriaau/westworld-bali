@@ -1,5 +1,5 @@
 ---
-import { getVillas } from '../lib/format';
+import { getVillas, whatsappLink } from '../lib/format';
 
 interface Props {
   /** Pre-select this villa (by name) */
@@ -10,25 +10,30 @@ interface Props {
 
 const { villaName, heading, compact = false } = Astro.props;
 const villas = await getVillas();
+const ingestUrl = import.meta.env.PUBLIC_PANEL_LEADS_URL?.trim() ?? '';
+const configured = /^https:\/\/leads\.azoria\.com\.au\/api\/leads\/[\w-]+$/.test(ingestUrl);
 // Unique ids so the form can appear more than once on a page
 const uid = Math.random().toString(36).slice(2, 7);
 const id = (name: string) => `${name}-${uid}`;
 ---
 
-<form
+{!configured ? (
+  <div>
+    {heading && <h2 class="font-serif text-3xl md:text-4xl">{heading}</h2>}
+    <p class="mt-3">Please <a class="underline" href={whatsappLink()} target="_blank" rel="noopener">enquire on WhatsApp</a>.</p>
+  </div>
+) : <form
   name="enquiry"
   method="POST"
-  action="/thank-you/"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action={ingestUrl}
   data-enquiry-form
   data-astro-reload
   class="grid gap-5 md:grid-cols-2"
 >
   {heading && <h2 class="font-serif text-3xl md:col-span-2 md:text-4xl">{heading}</h2>}
-  <input type="hidden" name="form-name" value="enquiry" />
+
   <p class="hidden">
-    <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    <label>Leave this field empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
   </p>
 
   <div>
@@ -44,12 +49,12 @@ const id = (name: string) => `${name}-${uid}`;
     <input id={id('phone')} name="phone" type="tel" autocomplete="tel" class="field" />
   </div>
   <div>
-    <label for={id('country')} class="field-label">Country</label>
-    <input id={id('country')} name="country" type="text" autocomplete="country-name" required class="field" />
+    <label for={id('rig')} class="field-label">Country</label>
+    <input id={id('rig')} name="rig" type="text" autocomplete="country-name" required class="field" />
   </div>
   <div class="md:col-span-2">
     <label for={id('villa')} class="field-label">Villa of interest</label>
-    <select id={id('villa')} name="villa" class="field field-select" data-villa-select>
+    <select id={id('villa')} name="service" class="field field-select" data-villa-select>
       <option value="Not sure yet">Not sure yet — show me everything</option>
       {
         villas.map((v) => (
@@ -75,4 +80,4 @@ const id = (name: string) => `${name}-${uid}`;
     <button type="submit" class="btn btn-primary w-full md:w-auto">Send enquiry</button>
   </div>
   <p data-form-status role="status" aria-live="polite" class="text-sm text-[#8a3b2e] md:col-span-2 empty:hidden"></p>
-</form>
+</form>}

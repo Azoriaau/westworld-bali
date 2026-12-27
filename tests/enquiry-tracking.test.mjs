@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const formsScript = readFileSync(new URL('../src/scripts/forms.ts', import.meta.url), 'utf8');
 const destination = 'AW-18659114469/nmliCKyj2dUdEOX7rcFF';
 
-function setup({ accepted = true, dev = false, valid = true } = {}) {
+function setup({ accepted = true, dev = false, valid = true, id = 'test-lead-id', endpoint = 'https://leads.azoria.com.au/api/leads/example', honeypot = '' } = {}) {
   const events = [];
   const handlers = [];
   const status = { textContent: '' };
@@ -17,22 +17,28 @@ function setup({ accepted = true, dev = false, valid = true } = {}) {
     querySelector: (selector) => selector === '[data-form-status]' ? status : button,
     addEventListener: (_, handler) => handlers.push(handler),
     reportValidity: () => valid,
-    getAttribute: () => '/thank-you/',
+    getAttribute: () => endpoint,
   };
   const code = formsScript
     .replace("import { navigate } from 'astro:transitions/client';", '')
     .replaceAll('import.meta.env.DEV', String(dev));
   vm.runInNewContext(stripTypeScriptTypes(code), {
     URLSearchParams,
-    FormData: class { get() { return null; } *[Symbol.iterator]() { yield ['form-name', 'enquiry']; } },
-    location: { search: '' },
+    FormData: class { get() { return honeypot; } *[Symbol.iterator]() { yield ['name', 'Example']; yield ['service', 'Silana 3BR']; } },
+    URL,
+    location: { search: '', pathname: '/villas/silana-3br/' },
     document: {
       querySelectorAll: () => [form],
       addEventListener: (_, handler) => { onPageLoad = handler; },
     },
-    fetch: async () => { events.push('post'); return { ok: accepted, status: accepted ? 200 : 500 }; },
+    fetch: async (url, request) => {
+      assert.equal(url, endpoint);
+      assert.equal(new URLSearchParams(request.body).get('page'), '/villas/silana-3br/');
+      events.push('post');
+      return { ok: accepted, status: accepted ? 200 : 500, json: async () => ({ ok: true, id }) };
+    },
     window: { gtag: (verb, name, { send_to }) => events.push([verb, name, send_to]) },
-    navigate: async () => { events.push('navigate'); },
+    navigate: async (path) => { assert.equal(path, '/thank-you/'); events.push('navigate'); },
     console: { info() {} },
   });
   onPageLoad();
@@ -69,4 +75,25 @@ test('repeated page-load hooks and concurrent submits do not double count', asyn
   reload();
   await Promise.all([submit(), submit()]);
   assert.deepEqual(events, ['post', ['event', 'conversion', destination], 'navigate']);
+});
+
+test('Panel success without a stored lead ID sends no conversion', async () => {
+  const { events, status, submit } = setup({ id: null });
+  await submit();
+  assert.deepEqual(events, ['post']);
+  assert.match(status.textContent, /could not be sent/);
+});
+
+test('unconfigured and unrelated endpoints do not receive the enquiry', async () => {
+  for (const endpoint of ['', 'https://example.com/api/leads/not-panel']) {
+    const { events, submit } = setup({ endpoint });
+    await submit();
+    assert.deepEqual(events, []);
+  }
+});
+
+test('honeypot submissions never reach Panel or Ads', async () => {
+  const { events, submit } = setup({ honeypot: 'spam' });
+  await submit();
+  assert.deepEqual(events, []);
 });
