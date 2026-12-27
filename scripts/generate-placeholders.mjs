@@ -111,7 +111,7 @@ const images = [
   ['about/development.jpg', 1800, 1100, 'garden', 0.7],
   ['about/materials.jpg', 1400, 1400, 'interior', 0.9],
 ];
-const villas = { 'villa-pasir': 0.1, 'villa-laut': 0.5, 'villa-angin': 0.9 };
+const villas = { 'silana-2br': 0.1, 'silana-3br': 0.5 };
 for (const [slug, s] of Object.entries(villas)) {
   images.push(
     [`villas/${slug}/hero.jpg`, 2000, 1333, s < 0.3 ? 'pool' : s < 0.7 ? 'beach' : 'garden', s],

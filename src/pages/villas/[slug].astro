@@ -46,28 +46,28 @@ const others = all.filter((v) => v.id !== villa.id).slice(0, 2);
 
 <BaseLayout title={data.name} description={data.summary} image={data.heroImage} imageAlt={data.heroAlt}>
   <!-- Hero + summary bar together fill the first viewport; the hero stretches to whatever the bar leaves free -->
-  <div class="flex min-h-svh flex-col">
+  <div class="flex min-h-[max(36rem,78svh)] flex-col md:min-h-svh">
   <!-- Hero: shares a transition name with the villa card image so it morphs between pages -->
   <section class="relative isolate flex flex-1 items-end overflow-hidden bg-sand">
     <Image
       src={data.heroImage}
       alt={data.heroAlt}
-      widths={[640, 960, 1280, 1600, 2000]}
-      sizes="100vw"
+      widths={[640, 960, 1280, 1600, 2000, 2400]}
+      sizes="(orientation: portrait) 100vh, 100vw"
       loading="eager"
       fetchpriority="high"
       class="absolute inset-0 -z-20 size-full object-cover"
       transition:name={`villa-image-${villa.id}`}
     />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-dark/70 via-ocean-dark/10 to-transparent"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-dark/90 via-ocean-dark/45 via-35% to-transparent to-75%"></div>
     <div class="container-site pt-32 pb-12 text-linen md:pb-20">
-      <nav aria-label="Breadcrumb" class="rise text-xs font-semibold tracking-[0.22em] uppercase">
+      <nav aria-label="Breadcrumb" class="rise text-xs font-bold tracking-[0.22em] uppercase">
         <a href="/villas/" class="link-underline">Villas</a>
         <span aria-hidden="true" class="mx-2 opacity-70">/</span>
         <span aria-current="page">{data.name}</span>
       </nav>
-      <h1 class="rise mt-4 text-6xl md:text-8xl">{data.name}</h1>
-      <p class="rise rise-2 mt-4 max-w-2xl text-lg md:text-xl">{data.tagline}</p>
+      <h1 class="rise mt-4 font-semibold text-6xl md:text-8xl">{data.name}</h1>
+      <p class="rise rise-2 mt-4 max-w-2xl font-medium text-lg md:text-xl">{data.tagline}</p>
     </div>
   </section>
 

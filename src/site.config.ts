@@ -5,13 +5,13 @@
  */
 export const site = {
   /** Development / brand name shown in the header, titles and footer */
-  name: 'Westworld Seminyak',
+  name: 'Silana Villas',
   developer: 'Westworld Nominees',
   tagline: 'Quiet luxury, a short stroll from the Seminyak shore.',
   /** Production URL — used for canonical links, Open Graph and the sitemap */
   url: 'https://www.example.com',
   description:
-    'A private collection of luxury villas in Seminyak, Bali by Westworld Nominees. Explore available villas, floor plans and pricing, and enquire today.',
+    'Silana Villas: two private luxury villas in Seminyak, Bali by Westworld Nominees. Explore the villas, floor plans and pricing, and enquire today.',
   locale: 'en_AU',
 
   contact: {
@@ -19,7 +19,7 @@ export const site = {
     phone: '+62 000 000 0000',
     /** WhatsApp number in international format, digits only (no +, spaces or dashes) */
     whatsapp: '620000000000',
-    whatsappMessage: "Hi, I'm interested in the Westworld Seminyak villas.",
+    whatsappMessage: "Hi, I'm interested in the Silana villas in Seminyak.",
     address: ['Jl. Placeholder No. 1', 'Seminyak, Kuta Utara', 'Bali 80361, Indonesia'],
   },
 

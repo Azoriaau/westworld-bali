@@ -10,11 +10,7 @@ import { getVillas } from '../lib/format';
 // Every image in src/assets/images/gallery/ is shown automatically (sorted by file name).
 // Add captions below by file name; images without one get a generic caption.
 const captions: Record<string, string> = {
-  'project-01.jpg': 'Interior living pavilion',
-  'project-02.jpg': 'Pool deck in the afternoon',
-  'project-03.jpg': 'Tropical garden walk',
-  'project-04.jpg': 'Sunset from the rooftop',
-  'project-05.jpg': 'Beachfront at Petitenget',
+  // 'project-01.jpg': 'Caption for this photo',
 };
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/gallery/*.{jpg,jpeg,png,webp,avif}', { eager: true });
@@ -22,7 +18,7 @@ const projectImages = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([path, mod]) => {
     const name = path.split('/').pop()!;
-    return { src: mod.default, alt: captions[name] ?? 'Westworld Seminyak project photograph' };
+    return { src: mod.default, alt: captions[name] ?? 'Silana Villas project photograph' };
   });
 
 // Villa galleries are included too, so new villa photos appear here without extra work.
@@ -37,7 +33,7 @@ const images = await Promise.all(
 );
 ---
 
-<BaseLayout title="Gallery" description="Photography of the villas, gardens and surroundings at Westworld Seminyak, Bali." image={projectImages[0]?.src}>
+<BaseLayout title="Gallery" description="Photography of the villas, gardens and surroundings at Silana Villas, Bali." image={(projectImages[0] ?? villaImages[0])?.src}>
   <PageIntro eyebrow="Gallery" title="Light, texture and the tropics" lead="A closer look at the villas, the materials and the Seminyak coastline." />
 
   <section class="py-16 md:py-24">

@@ -21,7 +21,7 @@ const villas = await getVillas();
   />
 
   <section class="py-16 md:py-24">
-    <div class="container-site grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="container-site grid gap-x-8 gap-y-16 sm:grid-cols-2">
       {
         villas.map((villa, i) => (
           <div class:list={['rise', i === 1 && 'rise-2', i >= 2 && 'rise-3']}>

@@ -1,6 +1,6 @@
-# Westworld Seminyak — villa marketing site
+# Silana Villas — villa marketing site
 
-Astro + Tailwind CSS static site for the Westworld Nominees villa development in Seminyak, Bali.
+Astro + Tailwind CSS static site for Silana Villas, the Westworld Nominees villa development in Seminyak, Bali.
 
 ```bash
 npm install
@@ -19,10 +19,10 @@ Everything lives in **`src/site.config.ts`**. Edit and save; every page updates.
 
 ## Add a new villa
 
-1. Create a folder for its photos: `src/assets/images/villas/villa-new-name/`
+1. Create a folder for its photos: `src/assets/images/villas/silana-new-name/`
    and add `hero.jpg`, `gallery-01.jpg` … and `floor-plan.png` (any names work).
-2. Copy an existing file in `src/content/villas/` (e.g. `villa-pasir.md`) to `villa-new-name.md`.
-   The file name becomes the URL: `/villas/villa-new-name/`.
+2. Copy an existing file in `src/content/villas/` (e.g. `silana-2br.md`) to `silana-new-name.md`.
+   The file name becomes the URL: `/villas/silana-new-name/`.
 3. Edit the details at the top (the "frontmatter"):
 
    | Field | Notes |
@@ -34,7 +34,7 @@ Everything lives in **`src/site.config.ts`**. Edit and save; every page updates.
    | `pool`, `ownership` | Free text |
    | `order` | Lower numbers are listed first |
    | `featured` | `true` to show on the home page (first three are shown) |
-   | `heroImage` / `gallery` / `floorPlan` | Paths relative to the Markdown file, e.g. `../../assets/images/villas/villa-new-name/hero.jpg` |
+   | `heroImage` / `gallery` / `floorPlan` | Paths relative to the Markdown file, e.g. `../../assets/images/villas/silana-new-name/hero.jpg` |
    | `heroAlt`, gallery `alt` | Short description of each photo (for accessibility and SEO) |
    | `amenities` | A list, one per line starting with `- ` |
 
